@@ -1,0 +1,65 @@
+--1
+SELECT * FROM Books b 
+WHERE b.Author = (
+    SELECT a.id 
+    FROM Authors a 
+    WHERE a.Author = N'გურამ დოჩანაშვილი'
+);
+--2
+SELECT * FROM Authors a 
+WHERE a.id IN (
+    SELECT b.Author 
+    FROM Books b 
+    WHERE b.Original_language = (
+        SELECT L.ID 
+        FROM Languages L 
+        WHERE L.Languages = N'ინგლისური'
+    )
+    GROUP BY b.Author
+    HAVING COUNT(b.Book_id) > 2
+);
+==4
+SELECT a.id, a.Author
+FROM Authors a
+INNER JOIN Books b ON a.id = b.Author
+INNER JOIN Languages l ON b.Original_language = l.ID
+WHERE l.Languages = N'ინგლისური'
+GROUP BY a.id, a.Author
+HAVING COUNT(b.Book_id) > 2;
+SELECT * FROM Books
+WHERE Price BETWEEN 10.00 AND 30.00;
+
+--5
+USE BOOKS 
+GO
+SELECT FROM BOOKS WHERE First_published;
+BetWeen '1925-05-14' and '2020-10-02'
+
+--6
+USE BOOKS
+GO
+SELECT * FROM Books
+WHERE pages NOT BETWEEN 60 AND 100;
+SELECT * FROM Books
+WHERE pages IN (50, 150, 300);
+
+--7
+SELECT * FROM Books
+WHERE Book_title IN (N'დათა თუთაშხია', N'სპირალი');
+
+--8
+USE Books;
+GO
+SELECT * FROM Books
+WHERE Book_title NOT IN (N'Dreamcatcher', N'Mrs. Dalloway', N'Solaris');
+
+--9 
+SELECT * FROM Authors WHERE Author LIKE N'%ძე';
+
+--10
+SELECT *  FROM Authors WHERE Author like N'_a%'
+
+--11
+SEELECT * FROM BOOKS where esists
+(SELECT pages from BOOKS WHERE pages < 0)
+order by pages asc;
